@@ -1,0 +1,2769 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI指名くん｜AIの“おすすめ”に御社名を入れる実機診断＆伴走改善｜株式会社エースグロース</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3.6 10.4L30 16l-10.4 3.6L16 30l-3.6-10.4L2 16l10.4-3.6z' fill='none' stroke='%23E04F26' stroke-width='2.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="description" content="ChatGPT・Gemini・Perplexity・Google AIOで御社がどう紹介されているか4大AI実機診断。比較検討される商材の集客・問い合わせをAI検索の推薦枠から伸ばすBtoB・地域企業向け伴走サービス。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="AI指名くん｜AIの“おすすめ”を御社の名前で埋めてもいいですか？">
+  <meta property="og:description" content="入力30秒・完全無料・営業電話なし。4大AIでの競合比較と御社の掲載・引用状況を実機画面ベースで診断シート化します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "株式会社エースグロース",
+        "legalName": "株式会社エースグロース",
+        "taxID": "6011101095625",
+        "founder": "山谷 耕平",
+        "email": "info@acegrowth-biz.com",
+        "address": {
+          "@type": "PostalAddress",
+          "postalCode": "160-0022",
+          "addressRegion": "東京都",
+          "addressLocality": "新宿区",
+          "streetAddress": "新宿1丁目36-2 3F",
+          "addressCountry": "JP"
+        }
+      },
+      {
+        "@type": "Service",
+        "name": "AI指名くん",
+        "serviceType": "AIO（LLMO）4大AI実機診断・改善実装伴走",
+        "provider": {
+          "@type": "Organization",
+          "name": "株式会社エースグロース"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "250000",
+          "priceCurrency": "JPY",
+          "description": "初期AI実機診断・改善設計 25万円（税別・本契約時は初月費用へ全額充当）"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "診断シートを請求したらしつこい営業電話が来ますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "一切いたしません。メールで診断シートをお送りし、ご希望の方のみ15分解説をご案内します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "注文住宅やリフォームなどの地域ビジネスでも効果はありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。「地域名＋高断熱＋工務店」のように比較検討される商材ほど、AIは公式サイトの一次情報や第三者根拠を参照して3社程度に絞り込むため効果が出やすい領域です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "どのくらいの期間でAIの回答に変化が出ますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "初月で実機計測・構造化データ・一次情報整備を実装し、最低3か月の伴走期間で毎月のAIモデル更新に合わせて推薦枠への定着を図ります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "社内にWeb担当者がいなくても任せられますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。実機計測から構造化・記事整備・月次検証まで全24実務を丸ごとお任せいただけるため、御社にお願いするのは月1回の確認ミーティングのみです。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --ink: #0f172a;
+      --navy: #111827;
+      --navy-deep: #0b1120;
+      --muted: #475569;
+      --muted-light: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --accent: #e04f26;
+      --accent-hover: #c9411b;
+      --accent-soft: #fff3ee;
+      --accent-border: #fed7aa;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 10px -2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 14px 34px -12px rgba(15, 23, 42, 0.14);
+      --shadow-lg: 0 22px 48px -14px rgba(15, 23, 42, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 15.5px;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .ib {
+      display: inline-block;
+    }
+
+    /* Header */
+    .site-hd {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hd-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .hd-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .hd-nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: color 0.15s ease;
+    }
+
+    .hd-nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      border: 0;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .btn-pill:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-hd {
+      padding: 10px 20px;
+      font-size: 13.5px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      border: 0;
+      border-radius: 12px;
+      padding: 17px 30px;
+      font-size: 17px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -8px rgba(224, 79, 38, 0.55);
+      transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      line-height: 1.35;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -8px rgba(224, 79, 38, 0.62);
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      border-radius: 12px;
+      padding: 16px 26px;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #ffffff;
+    }
+
+    /* Section 1: Hero (First View) */
+    .hero {
+      position: relative;
+      background-color: #ffffff;
+      background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
+      padding: 46px 0 64px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 56px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      border: 1px solid #fbd4c7;
+      color: #9a2e13;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    .hero h1 {
+      margin: 0 0 20px;
+      font-size: clamp(26px, 2.65vw, 38px);
+      font-weight: 900;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hl-underline {
+      position: relative;
+      display: inline-block;
+      color: var(--accent);
+      z-index: 1;
+    }
+
+    .hl-underline svg {
+      position: absolute;
+      left: -2%;
+      right: -2%;
+      bottom: -5px;
+      width: 104%;
+      height: 10px;
+      z-index: -1;
+    }
+
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: #334155;
+      font-weight: 500;
+    }
+
+    .hero-cta-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: 100%;
+    }
+
+    .micro-slashes {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    /* Right column: Illustration + Top-Dark/Body-Light AI card */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    .hero-illu-wrap {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 10px;
+      margin-bottom: -16px;
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-illu-wrap img {
+      width: 340px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .ai-win {
+      position: relative;
+      z-index: 2;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+    }
+
+    .ai-win-top {
+      background: var(--navy);
+      padding: 12px 16px 14px;
+      color: #ffffff;
+    }
+
+    .win-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .win-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .win-dots i:nth-child(1) { background: #ef4444; }
+    .win-dots i:nth-child(2) { background: #f59e0b; }
+    .win-dots i:nth-child(3) { background: #22c55e; }
+
+    .win-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: 1.45;
+    }
+
+    .win-search svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: #94a3b8;
+    }
+
+    .ai-win-body {
+      background: #ffffff;
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ai-row {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ai-row-ok {
+      color: var(--ok);
+      font-weight: 800;
+      font-size: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ai-row-alert {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .ai-row-alert svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .win-caption {
+      margin: 8px 4px 0;
+      font-size: 11.5px;
+      color: var(--muted-light);
+      text-align: right;
+      line-height: 1.45;
+    }
+
+    /* Generic Section Helpers */
+    .sec {
+      padding: 72px 0;
+    }
+
+    .sec-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 38px;
+    }
+
+    .sec-head .eyebrow-pill {
+      margin-bottom: 12px;
+    }
+
+    .sec-h2 {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 34px);
+      font-weight: 900;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .sec-lead {
+      margin: 12px 0 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Section 2: 4AI Comparison Table & 3 Points */
+    .matrix-card {
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .matrix-table thead th {
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 14px 10px;
+      text-align: center;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .matrix-table thead th:first-child {
+      text-align: left;
+      padding-left: 22px;
+      width: 24%;
+    }
+
+    .matrix-table thead th:last-child {
+      width: 18%;
+    }
+
+    .matrix-table tbody td {
+      padding: 14px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .matrix-table tbody td:first-child {
+      text-align: left;
+      padding-left: 22px;
+      color: var(--ink);
+    }
+
+    .matrix-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .matrix-table tbody tr.row-target {
+      background: var(--danger-bg);
+    }
+
+    .matrix-table tbody tr.row-target td:first-child {
+      color: var(--danger);
+      font-weight: 900;
+    }
+
+    .m-ok {
+      color: var(--ok);
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .m-dash {
+      color: #94a3b8;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .m-ng {
+      color: var(--danger);
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .status-pill-ok {
+      display: inline-block;
+      background: var(--ok);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-pill-ng {
+      display: inline-block;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .insight-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .insight-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      padding-right: 14px;
+      border-right: 1.5px solid var(--line);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .insight-txt {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* Section 3: 3-Page Sheet Preview + 30-second Inline Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .sheet-preview-box {
+      background: linear-gradient(180deg, #fff8f5 0%, #fff3ee 100%);
+      border: 1px solid #fbd4c7;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .sheet-preview-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .mini-sheets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .mini-sheet {
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 12px 10px;
+      box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 158px;
+      font-size: 11px;
+    }
+
+    .mini-sheet-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .mini-sheet-h {
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 6px 0 4px;
+    }
+
+    .mini-sheet-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    .mini-sheet-target {
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 28px;
+      margin-top: 8px;
+      justify-content: flex-end;
+    }
+
+    .mini-bars span {
+      width: 6px;
+      border-radius: 2px;
+      background: #fed7aa;
+    }
+
+    .mini-bars span:nth-child(2) { height: 55%; }
+    .mini-bars span:nth-child(1) { height: 35%; }
+    .mini-bars span:nth-child(3) { height: 78%; background: #fb923c; }
+    .mini-bars span:nth-child(4) { height: 100%; background: var(--accent); }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 9.5px;
+    }
+
+    .mini-table td, .mini-table th {
+      padding: 3px 2px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: center;
+    }
+
+    .mini-table td:first-child, .mini-table th:first-child {
+      text-align: left;
+    }
+
+    .mini-steps {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mini-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      line-height: 1.3;
+    }
+
+    .mini-steps b {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 9px;
+      flex-shrink: 0;
+    }
+
+    .sheet-bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sheet-bullets li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .num-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Right Form Card */
+    .form-card {
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-badge-top {
+      display: inline-block;
+      align-self: center;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .field-group label span.req {
+      color: var(--accent);
+      font-size: 11.5px;
+      margin-left: 6px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(224, 79, 38, 0.15);
+    }
+
+    .form-error {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    .form-error.show {
+      display: block;
+    }
+
+    .btn-submit-full {
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 16.5px;
+      border-radius: 10px;
+      margin-top: 4px;
+    }
+
+    .form-footnote {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .thanks-view {
+      display: none;
+      text-align: center;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .thanks-view.show {
+      display: flex;
+    }
+
+    .form-view.hide {
+      display: none;
+    }
+
+    .ty-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: center;
+      background: var(--ok-bg);
+      color: #166534;
+      font-weight: 900;
+      font-size: 13.5px;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .ty-h {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .ty-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .ty-book-box {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ty-book-box p {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .ty-book-box .btn-primary {
+      width: 100%;
+      font-size: 15.5px;
+      padding: 15px 16px;
+    }
+
+    .ty-book-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Section 4: 3 Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-icon {
+      width: 68px;
+      height: 58px;
+      margin-bottom: 4px;
+    }
+
+    .step-tag {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.4;
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Section 5: Targets */
+    .targets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .target-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 26px 14px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .target-card svg {
+      width: 58px;
+      height: 58px;
+    }
+
+    .target-card span {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    /* Section 6: 24 Tasks Leave-it-to-us */
+    .tasks24-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .task-cat-card {
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .task-cat-btn {
+      width: 100%;
+      background: var(--accent-soft);
+      border: 0;
+      border-bottom: 1px solid #fbd4c7;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: default;
+    }
+
+    .task-cat-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .task-cat-head-left small {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .task-cat-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .task-cat-arrow {
+      display: none;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 6px 18px 10px;
+    }
+
+    .task-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .task-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .task-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .tasks24-banner {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .tasks24-banner-pill {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 6px 20px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .tasks24-banner h3 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 2.7vw, 32px);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .tasks24-banner h3 span {
+      color: #ff6b3d;
+    }
+
+    .tasks24-banner p {
+      margin: 0;
+      font-size: 15.5px;
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
+    /* Section 7: Pricing & Guarantee */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 20px;
+    }
+
+    .price-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-tag {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .price-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .price-fig {
+      font-size: clamp(32px, 3vw, 42px);
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-fig small {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .price-note-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #b8320f;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      line-height: 1.4;
+    }
+
+    .price-term-pill {
+      display: inline-block;
+      align-self: flex-start;
+      background: #fff8f5;
+      border: 1.5px solid var(--accent);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .price-bullets {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .price-bullets li::before {
+      content: "● ";
+      color: var(--accent);
+      font-size: 10px;
+    }
+
+    .guarantee-strip {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px 22px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .guarantee-strip span {
+      color: var(--accent);
+    }
+
+    /* Section 8: FAQ */
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-item[open] {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 17px 20px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 20px 18px;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.7;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    /* Section 9: Final CTA + Corporate Footer */
+    .final-cta {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 60px 0;
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      margin: 0 0 26px;
+      font-size: clamp(23px, 2.8vw, 34px);
+      font-weight: 900;
+      line-height: 1.38;
+    }
+
+    .final-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .site-ft {
+      background: var(--navy-deep);
+      color: #cbd5e1;
+      padding: 28px 0 36px;
+      border-top: 1px solid #1e293b;
+      font-size: 13px;
+    }
+
+    .ft-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .ft-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .ft-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .ft-link-btn {
+      background: none;
+      border: 0;
+      color: #e2e8f0;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .ft-link-btn:hover {
+      color: #ffffff;
+    }
+
+    .ft-disc {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: #94a3b8;
+      line-height: 1.65;
+    }
+
+    /* Sticky Mobile Bar */
+    .sticky-sp {
+      display: none;
+    }
+
+    /* Dialog Modals (Company & Privacy) */
+    dialog.lp-modal {
+      max-width: 600px;
+      width: calc(100% - 32px);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 0;
+      box-shadow: var(--shadow-lg);
+      color: var(--ink);
+    }
+
+    dialog.lp-modal::backdrop {
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-hd h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .modal-close {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .modal-body {
+      padding: 20px;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #334155;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .modal-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .modal-table th, .modal-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 13.5px;
+    }
+
+    .modal-table th {
+      width: 34%;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    /* Tablet Breakpoint */
+    @media (max-width: 980px) {
+      .hd-nav {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero-illu-wrap {
+        justify-content: center;
+      }
+
+      .insights-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .targets-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-grid,
+      .pricing-grid,
+      .tasks24-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile Breakpoint (390px & 320px optimized) */
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 72px;
+      }
+
+      .wrap {
+        padding: 0 16px;
+      }
+
+      .hd-inner {
+        height: 60px;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+
+      .btn-hd {
+        padding: 8px 14px;
+        font-size: 12.5px;
+      }
+
+      .hero {
+        padding: 24px 0 36px;
+      }
+
+      .hero-illu-wrap {
+        display: none;
+      }
+
+      .pc-br {
+        display: none;
+      }
+
+      .eyebrow-pill {
+        font-size: 11.5px;
+        padding: 5px 12px;
+        margin-bottom: 14px;
+      }
+
+      .hero h1 {
+        font-size: 27px;
+        line-height: 1.28;
+        margin-bottom: 14px;
+      }
+
+      .hero-sub {
+        font-size: 14.5px;
+        margin-bottom: 18px;
+      }
+
+      .hero-cta-wrap {
+        display: flex;
+        width: 100%;
+      }
+
+      .hero-cta-wrap .btn-primary {
+        width: 100%;
+        padding: 15px 16px;
+        font-size: 15.5px;
+      }
+
+      .micro-slashes {
+        font-size: 12px;
+      }
+
+      .ai-win-top {
+        padding: 10px 12px 12px;
+      }
+
+      .win-search {
+        font-size: 11.5px;
+        padding: 8px 10px;
+      }
+
+      .ai-win-body {
+        padding: 10px;
+      }
+
+      .ai-row,
+      .ai-row-alert {
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+
+      .win-caption {
+        text-align: left;
+        font-size: 10.5px;
+      }
+
+      .sec {
+        padding: 46px 0;
+      }
+
+      .sec-head {
+        margin-bottom: 24px;
+      }
+
+      .sec-h2 {
+        font-size: 22px;
+      }
+
+      /* Matrix table fits cleanly even at 320px */
+      .matrix-table thead th {
+        font-size: 10.5px;
+        padding: 10px 3px;
+        line-height: 1.25;
+        word-break: break-word;
+      }
+
+      .matrix-table thead th:first-child {
+        padding-left: 8px;
+        width: 26%;
+      }
+
+      .matrix-table thead th:last-child {
+        width: 21%;
+      }
+
+      .matrix-table tbody td {
+        font-size: 11.5px;
+        padding: 10px 2px;
+      }
+
+      .matrix-table tbody td:first-child {
+        padding-left: 8px;
+        font-size: 11px;
+        word-break: break-word;
+      }
+
+      .status-pill-ok,
+      .status-pill-ng {
+        font-size: 9.5px;
+        padding: 3px 6px;
+      }
+
+      .insight-card {
+        padding: 14px 16px;
+      }
+
+      .insight-num {
+        font-size: 21px;
+        padding-right: 12px;
+      }
+
+      .insight-txt {
+        font-size: 14px;
+      }
+
+      .sheet-preview-box,
+      .form-card {
+        padding: 18px 16px;
+      }
+
+      .mini-sheets {
+        gap: 6px;
+      }
+
+      .mini-sheet {
+        padding: 9px 7px;
+        min-height: 136px;
+      }
+
+      .mini-sheet-h {
+        font-size: 10.5px;
+      }
+
+      /* Mobile accordion behavior for 24 Tasks */
+      .task-cat-btn {
+        cursor: pointer;
+        padding: 12px 14px;
+      }
+
+      .task-cat-head-left {
+        font-size: 14px;
+      }
+
+      .task-cat-arrow {
+        display: block;
+      }
+
+      .task-cat-card:not(.is-open) .task-list {
+        display: none;
+      }
+
+      .task-cat-card.is-open .task-cat-arrow {
+        transform: rotate(45deg);
+      }
+
+      .task-list {
+        padding: 4px 14px 8px;
+      }
+
+      .task-list li {
+        font-size: 13px;
+        padding: 8px 0;
+      }
+
+      .tasks24-banner {
+        padding: 22px 16px;
+      }
+
+      .tasks24-banner-pill {
+        font-size: 11.5px;
+        padding: 5px 12px;
+      }
+
+      .tasks24-banner h3 {
+        font-size: 19px;
+      }
+
+      .tasks24-banner p {
+        font-size: 13.5px;
+      }
+
+      .price-card {
+        padding: 20px 16px;
+      }
+
+      .price-fig {
+        font-size: 30px;
+      }
+
+      .guarantee-strip {
+        font-size: 13.5px;
+        padding: 14px 14px;
+      }
+
+      .final-cta {
+        padding: 42px 0;
+      }
+
+      .final-btns .btn-primary,
+      .final-btns .btn-outline-light {
+        width: 100%;
+      }
+
+      .sticky-sp {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        background: rgba(255, 255, 255, 0.98);
+        border-top: 1px solid var(--line-strong);
+        padding: 10px 14px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        box-shadow: 0 -8px 24px -10px rgba(15, 23, 42, 0.18);
+        transform: translateY(110%);
+        transition: transform 0.2s ease;
+      }
+
+      .sticky-sp.show {
+        transform: translateY(0);
+      }
+
+      .sticky-sp-txt {
+        font-size: 13px;
+        font-weight: 900;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .sticky-sp .btn-pill {
+        padding: 10px 18px;
+        font-size: 14px;
+        border-radius: 10px;
+        flex: 1;
+        max-width: 210px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .targets-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-sheets {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-sheet {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-hd">
+  <div class="wrap hd-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 2L19.6 12.4L30 16L19.6 19.6L16 30L12.4 19.6L2 16L12.4 12.4L16 2Z" stroke="#E04F26" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="24.5" cy="7.5" r="2" fill="#0F172A"/>
+      </svg>
+      <span>AI指名くん</span>
+    </a>
+
+    <nav class="hd-nav" aria-label="ページ内メニュー">
+      <a href="#steps">仕組み</a>
+      <a href="#tasks24">全24実務</a>
+      <a href="#pricing">料金</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <a class="btn-pill btn-hd" href="https://www.addness.com/book/kil7EF57zrw8izcZpCpCQVbylzCWSLFYBmY8D74hEDk" target="_blank" rel="noopener">15分無料相談</a>
+  </div>
+</header>
+
+<main>
+  <!-- Section 1: First View -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow-pill">比較検討される商材の経営者様へ｜4大AI実機診断</div>
+        <h1>
+          AIの“おすすめ”を<br>
+          御社の名前で<span class="hl-underline">埋めて<svg viewBox="0 0 180 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C45 3.5 130 2.5 178 6.5" stroke="#E04F26" stroke-width="4.5" stroke-linecap="round"/></svg></span><span class="ib">もいいですか？</span>
+        </h1>
+        <p class="hero-sub">
+          ChatGPT・Gemini・Perplexity・Google AIOに実際に聞き、<br class="pc-br">
+          御社がどう紹介されているか実機画面をお見せします。
+        </p>
+        <div class="hero-cta-wrap">
+          <div class="micro-slashes">\ 入力30秒・完全無料・営業電話なし /</div>
+          <a class="btn-primary js-to-form" href="#diag-form">御社のAI回答画面を無料で見る →</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-illu-wrap">
+          <img src="./assets/hero_pc_lineart.png" alt="AI検索の診断イメージ" width="310" height="206">
+        </div>
+
+        <div class="ai-win" aria-label="4大AI実機検索のイメージ">
+          <div class="ai-win-top">
+            <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="win-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <span data-abm="query">横浜市で高断熱の注文住宅を建てるなら、おすすめの工務店は？</span>
+            </div>
+          </div>
+
+          <div class="ai-win-body">
+            <div class="ai-row">
+              <span>1. <span data-abm="r1">競合X工務店</span>（推薦あり <span class="ai-row-ok">✓</span>）</span>
+            </div>
+            <div class="ai-row">
+              <span>2. <span data-abm="r2">競合Yホーム</span>（推薦あり <span class="ai-row-ok">✓</span>）</span>
+            </div>
+            <div class="ai-row">
+              <span>3. <span data-abm="r3">競合Z建設</span>（推薦あり <span class="ai-row-ok">✓</span>）</span>
+            </div>
+            <div class="ai-row-alert">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/>
+              </svg>
+              <span data-abm="company-status">御社名：未掲載 (0/4AI)｜サイト引用なし</span>
+            </div>
+          </div>
+        </div>
+        <p class="win-caption">※構成サンプル（無料診断では御社名での最新取得画面を共有します）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Problem & 4AI Comparison Table -->
+  <section class="sec sec-soft" id="evidence">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-h2">なぜ今、AIの“おすすめ”に入らないと失注するのか</h2>
+      </div>
+
+      <div class="matrix-card">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>対象企業</th>
+              <th>ChatGPT</th>
+              <th>Gemini</th>
+              <th>Perplexity</th>
+              <th>Google<br>AIO</th>
+              <th>状況</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-abm="r1">競合X工務店</td>
+              <td><span class="m-ok">✓</span></td>
+              <td><span class="m-ok">✓</span></td>
+              <td><span class="m-ok">✓</span></td>
+              <td><span class="m-ok">✓</span></td>
+              <td><span class="status-pill-ok">推薦あり</span></td>
+            </tr>
+            <tr>
+              <td data-abm="r2">競合Yホーム</td>
+              <td><span class="m-ok">✓</span></td>
+              <td><span class="m-ok">✓</span></td>
+              <td><span class="m-dash">—</span></td>
+              <td><span class="m-ok">✓</span></td>
+              <td><span class="status-pill-ok">推薦あり</span></td>
+            </tr>
+            <tr>
+              <td data-abm="r3">競合Z建設</td>
+              <td><span class="m-ok">✓</span></td>
+              <td><span class="m-ok">✓</span></td>
+              <td><span class="m-dash">—</span></td>
+              <td><span class="m-dash">—</span></td>
+              <td><span class="status-pill-ok">推薦あり</span></td>
+            </tr>
+            <tr class="row-target">
+              <td data-abm="company-short">御社名</td>
+              <td><span class="m-ng" data-abm-ai="chatgpt">✕</span></td>
+              <td><span class="m-ng" data-abm-ai="gemini">✕</span></td>
+              <td><span class="m-ng" data-abm-ai="perplexity">✕</span></td>
+              <td><span class="m-ng" data-abm-ai="aio">✕</span></td>
+              <td><span class="status-pill-ng" data-abm="status-pill">未掲載 (0/4AI)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="insights-grid">
+        <div class="insight-card">
+          <div class="insight-num">01</div>
+          <div class="insight-txt">検索前にAIで3社に絞られる</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">02</div>
+          <div class="insight-txt">SEO上位でもAIに引用されない</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">03</div>
+          <div class="insight-txt">先行者優位で推薦枠を押さえられる</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: 3-Page Sheet Preview + 30-second 3-Field Form -->
+  <section class="sec" id="diag-form">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-h2">まずは30秒。<span class="ib">御社の4大AI診断シートを</span><span class="ib">無料で受け取る</span></h2>
+      </div>
+
+      <div class="form-grid">
+        <div class="sheet-preview-box">
+          <h3 class="sheet-preview-title">無料で届く「4大AI実機診断シート（全3ページ）」の中身</h3>
+
+          <div class="mini-sheets" aria-hidden="true">
+            <div class="mini-sheet">
+              <div>
+                <div class="mini-sheet-brand">✦ AI指名くん</div>
+                <div class="mini-sheet-h">4大AI<br>実機診断シート</div>
+                <span class="mini-sheet-tag">全3ページ</span>
+                <div class="mini-sheet-target" data-abm="sheet-target">御社名 様</div>
+              </div>
+              <div class="mini-bars"><span></span><span></span><span></span><span></span></div>
+            </div>
+
+            <div class="mini-sheet">
+              <div>
+                <div class="mini-sheet-h" style="margin-top:0;font-size:11px;">2. 競合比較表<br><small style="font-weight:500;color:#64748b;">(掲載・引用 ○×)</small></div>
+                <table class="mini-table">
+                  <thead>
+                    <tr><th>社名</th><th>GPT</th><th>Gem</th><th>PP</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>競合X</td><td style="color:#16a34a;">✓</td><td style="color:#16a34a;">✓</td><td style="color:#16a34a;">✓</td></tr>
+                    <tr><td>競合Y</td><td style="color:#16a34a;">✓</td><td style="color:#16a34a;">✓</td><td style="color:#94a3b8;">—</td></tr>
+                    <tr><td>競合Z</td><td style="color:#16a34a;">✓</td><td style="color:#16a34a;">✓</td><td style="color:#94a3b8;">—</td></tr>
+                    <tr><td style="color:#dc2626;font-weight:800;">御社</td><td style="color:#dc2626;">✕</td><td style="color:#dc2626;">✕</td><td style="color:#dc2626;">✕</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="mini-sheet">
+              <div>
+                <div class="mini-sheet-h" style="margin-top:0;font-size:11px;">3. 改善ポイント<br><small style="font-weight:500;color:#64748b;">(優先度順)</small></div>
+                <ul class="mini-steps">
+                  <li><b>1</b><span>サイトの専門性を強化</span></li>
+                  <li><b>2</b><span>AIに引用される構造へ修正</span></li>
+                  <li><b>3</b><span>会社情報と実績を明確化</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <ul class="sheet-bullets">
+            <li><span class="num-circle">1</span><span>4大AIの実機回答スクショ</span></li>
+            <li><span class="num-circle">2</span><span>競合3社との掲載・引用 ○×比較表</span></li>
+            <li><span class="num-circle">3</span><span>最初に直すべき改善ポイント3つ</span></li>
+          </ul>
+        </div>
+
+        <div class="form-card" id="diag-card">
+          <div class="form-view" id="form-view">
+            <div style="text-align:center;">
+              <span class="form-badge-top">入力30秒・完全無料・営業電話なし</span>
+            </div>
+
+            <form id="lead-form" novalidate>
+              <div class="field-group">
+                <label for="f-company">1. 会社名<span class="req">必須</span></label>
+                <input id="f-company" name="company" type="text" required placeholder="例：〇〇工務店" autocomplete="organization">
+              </div>
+
+              <div class="field-group">
+                <label for="f-url">2. 公式サイトURL<span class="req">必須</span></label>
+                <input id="f-url" name="website" type="text" inputmode="url" required placeholder="https://example.co.jp" autocomplete="url">
+              </div>
+
+              <div class="field-group">
+                <label for="f-email">3. メールアドレス<span class="req">必須</span></label>
+                <input id="f-email" name="email" type="email" required placeholder="example@company.co.jp" autocomplete="email">
+              </div>
+
+              <input type="hidden" name="utm_source" id="h-utm-source">
+              <input type="hidden" name="utm_medium" id="h-utm-medium">
+              <input type="hidden" name="utm_campaign" id="h-utm-campaign">
+              <input type="hidden" name="utm_content" id="h-utm-content">
+              <input type="hidden" name="utm_term" id="h-utm-term">
+              <input type="hidden" name="abm_co" id="h-abm-co">
+              <input type="hidden" name="abm_k" id="h-abm-k">
+              <input type="hidden" name="landing_url" id="h-landing-url">
+
+              <div class="form-error" id="form-error" role="alert"></div>
+
+              <button type="submit" class="btn-primary btn-submit-full" id="submit-btn">無料で御社の診断シートを受け取る →</button>
+              <p class="form-footnote">※送信後の完了画面で「15分オンライン実機解説」もそのまま予約できます</p>
+            </form>
+          </div>
+
+          <div class="thanks-view" id="thanks-view" aria-live="polite">
+            <div class="ty-pill">✓ 診断シートの受付が完了しました</div>
+            <h3 class="ty-h"><span id="ty-company">御社</span>の「4大AI実機診断シート」を準備いたします</h3>
+            <p class="ty-desc">
+              ご入力いただいた <strong id="ty-email"></strong> 宛に、24時間以内に全3ページの診断シートをお送りします（しつこい営業電話は一切いたしません）。
+            </p>
+            <div class="ty-book-box">
+              <p>待たずに今すぐ「実機画面＆改善ポイント」を確認しませんか？</p>
+              <a class="btn-primary" href="https://www.addness.com/book/kil7EF57zrw8izcZpCpCQVbylzCWSLFYBmY8D74hEDk" target="_blank" rel="noopener">今すぐ15分オンライン実機解説を予約する →</a>
+              <span class="ty-book-sub">事前準備なし・その場で4大AIの回答画面を一緒に確認します</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: 3 Steps -->
+  <section class="sec sec-soft" id="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-h2">AIに指名される状態をつくる<span class="hl-underline">3ステップ<svg viewBox="0 0 180 10" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C48 2 132 2 178 6" stroke="#E04F26" stroke-width="4" stroke-linecap="round"/></svg></span></h2>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <svg class="step-icon" viewBox="0 0 72 60" fill="none" aria-hidden="true">
+            <rect x="6" y="8" width="44" height="32" rx="4" stroke="#0F172A" stroke-width="2.2"/>
+            <path d="M2 44h52" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="14" y="26" width="5" height="9" fill="#0F172A"/>
+            <rect x="22" y="21" width="5" height="14" fill="#0F172A"/>
+            <rect x="30" y="16" width="5" height="19" fill="#E04F26"/>
+            <circle cx="48" cy="34" r="11" fill="#ffffff" stroke="#E04F26" stroke-width="2.4"/>
+            <path d="M56 42l8 8" stroke="#E04F26" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+          <div class="step-tag">STEP 1｜4大AI実機診断</div>
+          <p class="step-desc">主要4AIで御社と競合の推薦・引用状況を可視化</p>
+        </article>
+
+        <article class="step-card">
+          <svg class="step-icon" viewBox="0 0 72 60" fill="none" aria-hidden="true">
+            <rect x="6" y="10" width="42" height="34" rx="4" stroke="#0F172A" stroke-width="2.2"/>
+            <path d="M6 19h42" stroke="#0F172A" stroke-width="2"/>
+            <path d="M21 27l-5 4.5 5 4.5M31 27l5 4.5-5 4.5M27 25l-3 13" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="55" cy="24" rx="11" ry="4.5" fill="#fff" stroke="#0F172A" stroke-width="2"/>
+            <path d="M44 24v16c0 2.5 5 4.5 11 4.5s11-2 11-4.5V24" fill="#fff" stroke="#0F172A" stroke-width="2"/>
+            <path d="M44 32c0 2.5 5 4.5 11 4.5s11-2 11-4.5" stroke="#E04F26" stroke-width="2"/>
+          </svg>
+          <div class="step-tag">STEP 2｜サイト構造・根拠の整備</div>
+          <p class="step-desc">AIが引用しやすい一次情報と構造化データを整備</p>
+        </article>
+
+        <article class="step-card">
+          <svg class="step-icon" viewBox="0 0 72 60" fill="none" aria-hidden="true">
+            <rect x="8" y="12" width="44" height="36" rx="4" stroke="#0F172A" stroke-width="2.2"/>
+            <path d="M8 22h44M20 7v8M40 7v8" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="15" y="28" width="7" height="6" rx="1" stroke="#0F172A" stroke-width="1.6"/>
+            <rect x="26" y="28" width="7" height="6" rx="1" stroke="#0F172A" stroke-width="1.6"/>
+            <circle cx="53" cy="40" r="11" fill="#ffffff" stroke="#E04F26" stroke-width="2.4"/>
+            <path d="M58 36a6 6 0 1 0 1 6" stroke="#E04F26" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <div class="step-tag">STEP 3｜毎月再検証＆推薦枠の維持</div>
+          <p class="step-desc">毎月4AIで再計測し、推薦枠への定着まで伴走</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Target Industries -->
+  <section class="sec" id="targets">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-h2">比較検討される商材の企業様に<span class="hl-underline">最適<svg viewBox="0 0 120 10" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C34 2 88 2 118 6" stroke="#E04F26" stroke-width="4" stroke-linecap="round"/></svg></span>です</h2>
+      </div>
+
+      <div class="targets-grid">
+        <div class="target-card">
+          <svg viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <path d="M8 29L30 11l22 18" stroke="#E04F26" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 25v24h32V25" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+            <rect x="25" y="34" width="10" height="15" stroke="#0F172A" stroke-width="2"/>
+            <rect x="25" y="21" width="10" height="8" stroke="#E04F26" stroke-width="2"/>
+          </svg>
+          <span>注文住宅・工務店</span>
+        </div>
+
+        <div class="target-card">
+          <svg viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <path d="M16 14l28 28M13 18l5-5 7 7-5 5-7-7z" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40 12a9 9 0 0 0-8 13L15 42l5 5 17-17a9 9 0 0 0 12-11l-5 5-4-4 5-5z" stroke="#E04F26" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+          <span>大規模リフォーム</span>
+        </div>
+
+        <div class="target-card">
+          <svg viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <rect x="10" y="13" width="32" height="12" rx="2" stroke="#0F172A" stroke-width="2.4"/>
+            <path d="M42 19h7v10l-20 4v14" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M36 28c0 2.5 2 4.5 2 6a2 2 0 1 1-4 0c0-1.5 2-3.5 2-6z" fill="#E04F26"/>
+          </svg>
+          <span>専門施工・外壁塗装</span>
+        </div>
+
+        <div class="target-card">
+          <svg viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <path d="M11 33l11-11 8 6 10-8 10 10" stroke="#E04F26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 37l8 8c2 2 5 2 7 0l12-12" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 27l7 10M52 27l-7 10" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span>高単価BtoB・専門サービス</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: All 24 AIO Tasks (Pre-Pricing Persuasion Section) -->
+  <section class="sec sec-soft" id="tasks24">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow-pill">自社対応の壁｜実はこれだけの専門実務が必要です</div>
+        <h2 class="sec-h2">
+          AIに選ばれ続けるには、<br>
+          毎月<span class="hl-underline">これだけの専門実務<svg viewBox="0 0 260 10" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C70 2 190 2 258 6" stroke="#E04F26" stroke-width="4" stroke-linecap="round"/></svg></span>が<span class="ib">発生します</span>
+        </h2>
+      </div>
+
+      <div class="tasks24-grid">
+        <div class="task-cat-card is-open">
+          <button type="button" class="task-cat-btn" aria-expanded="true">
+            <span class="task-cat-head-left">
+              <span class="task-cat-num">1</span>
+              <span>4大AI実機計測・競合解析 <small>（6項目）</small></span>
+            </span>
+            <span class="task-cat-arrow" aria-hidden="true">+</span>
+          </button>
+          <ul class="task-list">
+            <li>購買検討クエリ設計</li>
+            <li>4大AI実機定点観測</li>
+            <li>競合引用URLの逆解析</li>
+            <li>未掲載・誤情報の要因特定</li>
+            <li>地域・商材別の推薦順位追跡</li>
+            <li>月次レポート作成</li>
+          </ul>
+        </div>
+
+        <div class="task-cat-card">
+          <button type="button" class="task-cat-btn" aria-expanded="false">
+            <span class="task-cat-head-left">
+              <span class="task-cat-num">2</span>
+              <span>サイト技術・構造化データ実装 <small>（6項目）</small></span>
+            </span>
+            <span class="task-cat-arrow" aria-hidden="true">+</span>
+          </button>
+          <ul class="task-list">
+            <li>Schema.org（会社・FAQ等）実装</li>
+            <li>AIクローラー（GPTBot等）許可設定</li>
+            <li>サイトマップ・llms.txt最適化</li>
+            <li>NAP（社名・住所・電話）表記統一</li>
+            <li>比較検討ページの構造リライト</li>
+            <li>表示速度・スマホ最適化</li>
+          </ul>
+        </div>
+
+        <div class="task-cat-card">
+          <button type="button" class="task-cat-btn" aria-expanded="false">
+            <span class="task-cat-head-left">
+              <span class="task-cat-num">3</span>
+              <span>一次情報・第三者根拠の整備 <small>（6項目）</small></span>
+            </span>
+            <span class="task-cat-arrow" aria-hidden="true">+</span>
+          </button>
+          <ul class="task-list">
+            <li>施工事例・実績の数値化＆根拠明記</li>
+            <li>検討層向けQ&amp;A・比較記事制作</li>
+            <li>強み・料金・保証の明確テキスト化</li>
+            <li>Googleビジネス・外部媒体の整合</li>
+            <li>口コミ・評判の引用強化</li>
+            <li>会社・専門性情報（E-E-A-T）整備</li>
+          </ul>
+        </div>
+
+        <div class="task-cat-card">
+          <button type="button" class="task-cat-btn" aria-expanded="false">
+            <span class="task-cat-head-left">
+              <span class="task-cat-num">4</span>
+              <span>毎月の継続運用・モデル更新対応 <small>（6項目）</small></span>
+            </span>
+            <span class="task-cat-arrow" aria-hidden="true">+</span>
+          </button>
+          <ul class="task-list">
+            <li>各AIモデル更新時の順位変動確認</li>
+            <li>競合の露出増減アラート監視</li>
+            <li>AI誤情報（ハルシネーション）是正</li>
+            <li>新規検討キーワードの追加対策</li>
+            <li>問い合わせ・商談化導線の改善</li>
+            <li>月次定例での次月施策設計</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tasks24-banner">
+        <div class="tasks24-banner-pill">自社で専任を採用・教育すると月60〜100万円以上かかります</div>
+        <h3>AI指名くんなら、この<span>全24実務を丸ごとお任せ。</span></h3>
+        <p>御社にお願いするのは「月1回の確認ミーティング」だけです。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Pricing & Guarantee -->
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-h2">料金プランと<span class="hl-underline">安心保証<svg viewBox="0 0 140 10" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C40 2 100 2 138 6" stroke="#E04F26" stroke-width="4" stroke-linecap="round"/></svg></span></h2>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="price-tag">Phase 1｜初期AI実機診断・改善設計</div>
+          <div class="price-main">
+            <div class="price-fig">25<small>万円（税別）</small></div>
+            <div class="price-note-pill">※本契約時は初月費用へ全額充当</div>
+          </div>
+          <ul class="price-bullets">
+            <li>4大AI詳細実測</li>
+            <li>競合比較</li>
+            <li>改善設計書</li>
+          </ul>
+        </article>
+
+        <article class="price-card featured">
+          <div class="price-tag">Phase 2｜AI推薦獲得・伴走運用</div>
+          <div class="price-main">
+            <div class="price-fig"><small>月額 </small>40〜60<small>万円（税別）</small></div>
+          </div>
+          <div class="price-term-pill">最低契約期間：3か月</div>
+          <ul class="price-bullets">
+            <li>構造化・記事/情報実装</li>
+            <li>毎月4AI再検証</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="guarantee-strip">
+        安心保証｜初月にお約束した実務・実装が未達の場合、<span>2か月目を無償延長します</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8: FAQ -->
+  <section class="sec sec-soft" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-h2">よくある質問</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Q. 診断シートを請求したらしつこい営業電話が来ますか？</summary>
+          <p>A. 一切いたしません。メールで診断シートをお送りし、ご希望の方のみ15分解説をご案内します。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q. 注文住宅やリフォームなどの地域ビジネスでも効果はありますか？</summary>
+          <p>A. はい。「地域名＋高断熱＋工務店」のように比較検討される商材ほど、AIが一次情報や第三者根拠をもとに数社へ絞り込むため、推薦枠を押さえる効果がダイレクトに商談数へ繋がります。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q. どのくらいの期間でAIの回答に変化が出ますか？</summary>
+          <p>A. 初月で4大AI実機計測・構造化データ・根拠ページの実装を行い、最低3か月の伴走期間で毎月のAIモデル更新に合わせた推薦定着を図ります。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q. 社内にWeb担当者がいなくても任せられますか？</summary>
+          <p>A. はい。計測・技術実装・一次情報整備・月次再検証までの全24実務を丸ごと代行しますので、御社にお願いするのは月1回の確認ミーティングだけです。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 9: Final CTA -->
+  <section class="final-cta">
+    <div class="wrap">
+      <h2>まずは30秒。御社のAI回答画面を確認しませんか？</h2>
+      <div class="final-btns">
+        <a class="btn-primary js-to-form" href="#diag-form">無料で診断シートを受け取る →</a>
+        <a class="btn-outline-light" href="https://www.addness.com/book/kil7EF57zrw8izcZpCpCQVbylzCWSLFYBmY8D74hEDk" target="_blank" rel="noopener">15分オンライン相談を予約</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-ft">
+  <div class="wrap">
+    <div class="ft-row">
+      <div class="ft-brand">
+        <svg class="brand-mark" style="width:22px;height:22px;" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 2L19.6 12.4L30 16L19.6 19.6L16 30L12.4 19.6L2 16L12.4 12.4L16 2Z" stroke="#E04F26" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <span>AI指名くん</span>
+      </div>
+
+      <div>運営：株式会社エースグロース（代表取締役 山谷耕平）</div>
+
+      <div class="ft-links">
+        <button type="button" class="ft-link-btn" data-open-modal="modal-company">会社概要</button>
+        <button type="button" class="ft-link-btn" data-open-modal="modal-privacy">プライバシーポリシー</button>
+        <a class="ft-link-btn" href="mailto:info@acegrowth-biz.com">お問い合わせ</a>
+      </div>
+
+      <div>&copy; AceGrowth Inc.</div>
+    </div>
+
+    <div class="ft-disc">
+      ※ 生成AIの仕様上、特定の表示順位・推薦結果をお約束するものではありません（実機計測と改善実装の納品ベースでのご提供です）。URLパラメータ付きの掲載企業名・競合比較は構成サンプルであり、無料診断では最新の実機取得画面をお渡しします。
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-sp" id="sticky-sp">
+  <span class="sticky-sp-txt">30秒・完全無料</span>
+  <a class="btn-pill js-to-form" href="#diag-form">無料診断を見る →</a>
+</div>
+
+<dialog class="lp-modal" id="modal-company" aria-labelledby="modal-company-title">
+  <div class="modal-hd">
+    <h3 id="modal-company-title">会社概要</h3>
+    <button type="button" class="modal-close" data-close-modal aria-label="閉じる">×</button>
+  </div>
+  <div class="modal-body">
+    <table class="modal-table">
+      <tbody>
+        <tr><th>サービス名</th><td>AI指名くん</td></tr>
+        <tr><th>運営会社</th><td>株式会社エースグロース</td></tr>
+        <tr><th>代表取締役</th><td>山谷 耕平</td></tr>
+        <tr><th>法人番号</th><td>6011101095625</td></tr>
+        <tr><th>所在地</th><td>〒160-0022 東京都新宿区新宿1丁目36-2 3F</td></tr>
+        <tr><th>連絡先メール</th><td>info@acegrowth-biz.com</td></tr>
+      </tbody>
+    </table>
+  </div>
+</dialog>
+
+<dialog class="lp-modal" id="modal-privacy" aria-labelledby="modal-privacy-title">
+  <div class="modal-hd">
+    <h3 id="modal-privacy-title">プライバシーポリシー</h3>
+    <button type="button" class="modal-close" data-close-modal aria-label="閉じる">×</button>
+  </div>
+  <div class="modal-body">
+    <p>株式会社エースグロース（以下「当社」）は、「AI指名くん」における無料診断シートのご請求およびお問い合わせに際しお預かりする個人情報を、以下のとおり適正に取り扱います。</p>
+    <p><strong>1. 取得する情報：</strong>会社名、公式サイトURL、メールアドレス、ならびにアクセス元パラメータ情報。</p>
+    <p><strong>2. 利用目的：</strong>①4大AI実機診断シートの作成および送付、②ご希望いただいたオンライン相談の日程調整・連絡、③サービス改善および統計分析。</p>
+    <p><strong>3. 第三者提供の禁止：</strong>法令に基づく場合を除き、ご本人の同意なく第三者へ個人情報を提供いたしません。</p>
+    <p><strong>4. 開示・訂正・削除のお問い合わせ：</strong><br>株式会社エースグロース 個人情報窓口（info@acegrowth-biz.com）</p>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  // 本番公開時に Google Apps Script WebアプリURL 等をここへ設定
+  var FORM_ENDPOINT = '';
+
+  var params = new URLSearchParams(window.location.search);
+  var rawK = (params.get('k') || '').trim();
+  var safeK = /^[a-zA-Z0-9_-]{1,24}$/.test(rawK) ? rawK : '';
+  var rawCo = (params.get('co') || '').trim().slice(0, 60);
+  var rawQuery = (params.get('q') || '').trim().slice(0, 140);
+  var rawR1 = (params.get('r1') || '').trim().slice(0, 40);
+  var rawR2 = (params.get('r2') || '').trim().slice(0, 40);
+  var rawR3 = (params.get('r3') || '').trim().slice(0, 40);
+
+  function setAllText(selector, text) {
+    if (!text) return;
+    document.querySelectorAll(selector).forEach(function (el) {
+      el.textContent = text;
+    });
+  }
+
+  function applyAiCell(key, val) {
+    var el = document.querySelector('[data-abm-ai="' + key + '"]');
+    if (!el) return;
+    if (val === true) {
+      el.className = 'm-ok';
+      el.textContent = '✓';
+    } else if (val === false) {
+      el.className = 'm-ng';
+      el.textContent = '✕';
+    } else if (val === null) {
+      el.className = 'm-dash';
+      el.textContent = '—';
+    }
+  }
+
+  function applyAbmData(cfg) {
+    if (!cfg || typeof cfg !== 'object') return;
+    var co = typeof cfg.co === 'string' ? cfg.co.trim().slice(0, 60) : '';
+    var q = typeof cfg.q === 'string' ? cfg.q.trim().slice(0, 140) : '';
+    var r1 = typeof cfg.r1 === 'string' ? cfg.r1.trim().slice(0, 40) : '';
+    var r2 = typeof cfg.r2 === 'string' ? cfg.r2.trim().slice(0, 40) : '';
+    var r3 = typeof cfg.r3 === 'string' ? cfg.r3.trim().slice(0, 40) : '';
+    var statusText = typeof cfg.status === 'string' && cfg.status.trim() ? cfg.status.trim().slice(0, 40) : '未掲載 (0/4AI)';
+    var noteText = typeof cfg.note === 'string' && cfg.note.trim() ? cfg.note.trim().slice(0, 40) : 'サイト引用なし';
+
+    if (co) {
+      var hasSuffix = /(様|御中)$/.test(co);
+      var coDisplay = hasSuffix ? co : co + '様';
+      setAllText('[data-abm="company-status"]', coDisplay + '：' + statusText + '｜' + noteText);
+      setAllText('[data-abm="company-short"]', coDisplay);
+      setAllText('[data-abm="sheet-target"]', coDisplay);
+      setAllText('[data-abm="status-pill"]', statusText);
+      var companyInput = document.getElementById('f-company');
+      if (companyInput && !companyInput.value) {
+        companyInput.value = co.replace(/(様|御中)$/, '');
+      }
+      var abmCoHidden = document.getElementById('h-abm-co');
+      if (abmCoHidden && !abmCoHidden.value) {
+        abmCoHidden.value = co;
+      }
+    } else if (cfg.status) {
+      setAllText('[data-abm="status-pill"]', statusText);
+    }
+    if (q) setAllText('[data-abm="query"]', q);
+    if (r1) setAllText('[data-abm="r1"]', r1);
+    if (r2) setAllText('[data-abm="r2"]', r2);
+    if (r3) setAllText('[data-abm="r3"]', r3);
+    if (cfg.ai && typeof cfg.ai === 'object') {
+      applyAiCell('chatgpt', cfg.ai.chatgpt);
+      applyAiCell('gemini', cfg.ai.gemini);
+      applyAiCell('perplexity', cfg.ai.perplexity);
+      applyAiCell('aio', cfg.ai.aio);
+    }
+  }
+
+  // Fill UTM hidden fields synchronously before async ABM token fetch
+  var utmMap = {
+    'h-utm-source': params.get('utm_source') || '',
+    'h-utm-medium': params.get('utm_medium') || '',
+    'h-utm-campaign': params.get('utm_campaign') || '',
+    'h-utm-content': params.get('utm_content') || '',
+    'h-utm-term': params.get('utm_term') || '',
+    'h-abm-co': rawCo,
+    'h-abm-k': safeK,
+    'h-landing-url': window.location.href
+  };
+  Object.keys(utmMap).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.value = utmMap[id];
+  });
+
+  applyAbmData({ co: rawCo, q: rawQuery, r1: rawR1, r2: rawR2, r3: rawR3 });
+
+  if (safeK) {
+    window.__abmTokenReady = fetch('./p/' + encodeURIComponent(safeK) + '.json')
+      .then(function (res) {
+        if (!res.ok) return null;
+        return res.json();
+      })
+      .then(function (jsonData) {
+        if (!jsonData) return false;
+        applyAbmData({
+          co: rawCo || jsonData.co,
+          q: rawQuery || jsonData.q,
+          r1: rawR1 || jsonData.r1,
+          r2: rawR2 || jsonData.r2,
+          r3: rawR3 || jsonData.r3,
+          status: jsonData.status,
+          note: jsonData.note,
+          ai: jsonData.ai
+        });
+        window.__abmTokenLoaded = safeK;
+        return true;
+      })
+      .catch(function () { return false; });
+  }
+
+  // Smooth jump to form + focus first empty input
+  document.querySelectorAll('.js-to-form').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var target = document.getElementById('diag-form');
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.setTimeout(function () {
+        var ids = ['f-company', 'f-url', 'f-email'];
+        for (var i = 0; i < ids.length; i++) {
+          var field = document.getElementById(ids[i]);
+          if (field && !field.value.trim()) {
+            field.focus({ preventScroll: true });
+            return;
+          }
+        }
+      }, 360);
+    });
+  });
+
+  // Form submission & Thank-you transition
+  var leadForm = document.getElementById('lead-form');
+  var formView = document.getElementById('form-view');
+  var thanksView = document.getElementById('thanks-view');
+  var formErr = document.getElementById('form-error');
+  var submitBtn = document.getElementById('submit-btn');
+
+  if (leadForm) {
+    leadForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      formErr.textContent = '';
+      formErr.classList.remove('show');
+
+      var co = document.getElementById('f-company').value.trim();
+      var url = document.getElementById('f-url').value.trim();
+      var email = document.getElementById('f-email').value.trim();
+
+      if (!co) {
+        formErr.textContent = '1. 会社名をご入力ください。';
+        formErr.classList.add('show');
+        document.getElementById('f-company').focus();
+        return;
+      }
+      if (!url || !/^([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}|^https?:\/\//i.test(url)) {
+        formErr.textContent = '2. 公式サイトURLを正しくご入力ください（例：https://example.co.jp）。';
+        formErr.classList.add('show');
+        document.getElementById('f-url').focus();
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        formErr.textContent = '3. メールアドレスを正しくご入力ください。';
+        formErr.classList.add('show');
+        document.getElementById('f-email').focus();
+        return;
+      }
+
+      var normalizedUrl = /^https?:\/\//i.test(url) ? url : 'https://' + url;
+      var payload = {
+        service: 'AI指名くん',
+        company: co,
+        website: normalizedUrl,
+        email: email,
+        utm_source: document.getElementById('h-utm-source').value,
+        utm_medium: document.getElementById('h-utm-medium').value,
+        utm_campaign: document.getElementById('h-utm-campaign').value,
+        utm_content: document.getElementById('h-utm-content').value,
+        utm_term: document.getElementById('h-utm-term').value,
+        abm_co: document.getElementById('h-abm-co').value,
+        abm_k: document.getElementById('h-abm-k').value,
+        landing_url: document.getElementById('h-landing-url').value,
+        submitted_at: new Date().toISOString()
+      };
+      window.__lastLeadPayload = payload;
+
+      var origLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = '送信しています...';
+
+      var finishSuccess = function () {
+        document.getElementById('ty-company').textContent = co + '様';
+        document.getElementById('ty-email').textContent = email;
+        formView.classList.add('hide');
+        thanksView.classList.add('show');
+      };
+
+      if (!FORM_ENDPOINT) {
+        finishSuccess();
+        return;
+      }
+
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          finishSuccess();
+        })
+        .catch(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origLabel;
+          formErr.textContent = '送信に失敗しました。時間をおいて再度お試しいただくか、右上の「15分無料相談」をご利用ください。';
+          formErr.classList.add('show');
+        });
+    });
+  }
+
+  // Mobile 24-task accordion toggle (Category 1 starts open)
+  document.querySelectorAll('.task-cat-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (window.innerWidth > 767) return;
+      var card = btn.closest('.task-cat-card');
+      if (!card) return;
+      var nextOpen = !card.classList.contains('is-open');
+      card.classList.toggle('is-open', nextOpen);
+      btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    });
+  });
+
+  // Sticky bottom CTA visibility on mobile
+  var sticky = document.getElementById('sticky-sp');
+  var heroEl = document.getElementById('top');
+  if (sticky && heroEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      sticky.classList.toggle('show', !entries[0].isIntersecting);
+    }, { threshold: 0.08 }).observe(heroEl);
+  }
+
+  // Modal open/close
+  document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = document.getElementById(btn.getAttribute('data-open-modal'));
+      if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+    });
+  });
+  document.querySelectorAll('dialog.lp-modal').forEach(function (dlg) {
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg) dlg.close();
+    });
+    var closeBtn = dlg.querySelector('[data-close-modal]');
+    if (closeBtn) closeBtn.addEventListener('click', function () { dlg.close(); });
+  });
+})();
+</script>
+</body>
+</html>
