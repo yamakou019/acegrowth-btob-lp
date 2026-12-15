@@ -832,6 +832,40 @@ dialog.lp-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(2px
         formErr.classList.add('show');
       });
   });
+  if (FORM_ENDPOINT && !window.__agPvSent) {
+    window.__agPvSent = true;
+    var telemetrySvc = (typeof SERVICE_NAME !== 'undefined') ? SERVICE_NAME : 'AI指名くん';
+    var sendTelemetry = function (evName, ctaText) {
+      var body = JSON.stringify({
+        event: evName,
+        service: telemetrySvc,
+        utm_source: params.get('utm_source') || '',
+        utm_medium: params.get('utm_medium') || '',
+        utm_campaign: params.get('utm_campaign') || '',
+        utm_content: params.get('utm_content') || '',
+        utm_term: params.get('utm_term') || '',
+        abm_co: (params.get('co') || '').trim().slice(0, 60),
+        abm_k: (params.get('k') || '').trim().slice(0, 24),
+        cta_text: (ctaText || '').trim().slice(0, 60),
+        landing_url: window.location.href,
+        referrer: document.referrer || ''
+      });
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(FORM_ENDPOINT, new Blob([body], { type: 'text/plain;charset=utf-8' }));
+          return;
+        }
+      } catch (e) {}
+      try {
+        fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body });
+      } catch (e) {}
+    };
+    sendTelemetry('pv', '');
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="addness.com/book"]') : null;
+      if (a) sendTelemetry('book_click', a.textContent || 'book');
+    });
+  }
 })();
 </script>
 </body>
