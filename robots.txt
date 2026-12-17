@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /ai-shimeikun/p/
+Disallow: /sns-fullauto/p/
+Disallow: /kimeapo/p/
+Disallow: /shokai-zero/p/
+Disallow: /kasegu-ai/p/

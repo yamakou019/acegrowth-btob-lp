@@ -183,14 +183,58 @@ h1, h2, h3, p { margin: 0; }
   max-width: 760px;
   font-weight: 500;
 }
+.abm-card {
+  display: none;
+  margin-top: 14px;
+  max-width: 760px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.97);
+  color: #0F172A;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, #CBD5E1);
+  border-radius: 12px;
+  padding: 14px 18px;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+.abm-card.show { display: block; }
+.abm-card-hd {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
 .abm-subnote {
   display: none;
-  margin-top: 6px;
-  font-size: 12.5px;
+  margin: 0;
+  font-size: 13.5px;
   font-weight: 700;
-  color: #FDE047;
+  line-height: 1.55;
+  color: #0F172A;
 }
 .abm-subnote.show { display: block; }
+.abm-pts {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 5px;
+}
+.abm-pts li {
+  font-size: 12.8px;
+  color: #334155;
+  line-height: 1.5;
+  padding-left: 16px;
+  position: relative;
+}
+.abm-pts li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 900;
+}
 .hero-visual {
   margin-top: 18px;
   width: 100%;
@@ -743,7 +787,7 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
 <main>
   <section class="hero" id="top">
     <div class="wrap hero-inner">
-      
+      <div class="abm-badge" id="abm-co-badge"></div>
       
       
       <h1 class="only-a">
@@ -751,7 +795,6 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
         <span class="line"><span class="hl-a">「毎日動く営業AI」を社内に実装。</span></span>
       </h1>
       <p class="hero-lead only-a">学んで終わる研修は卒業。営業リスト・提案書・Slack連携を1か月目の試作から定着させます。</p>
-      
       <div class="hero-visual is-seamless only-a">
         <img src="../assets/fv_p5a_poster.jpg" alt="使われないAI活用マニュアルと毎日自動生成される営業実務AIの比較">
       </div>
@@ -761,19 +804,22 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
       </div>
       
       
-      
       <h1 class="only-b">
         <span class="line">リスト作成も提案書も、</span>
         <span class="line"><span class="hl-b">出社前にAIが終わらせる。</span></span>
       </h1>
       <p class="hero-lead only-b">AI研修で終わらせず、営業リスト・文面・提案書・Slack連携を1か月目の試作から社内で稼働します。</p>
-      
       <div class="hero-visual has-frame only-b">
         <img src="../assets/fv_p5b_ba.jpg" alt="深夜まで手作業に追われる営業部と朝9時に完了済みのBefore/After比較">
       </div>
       <div class="hero-cta-wrap only-b">
         <div class="cta-micro">入力30秒・3項目のみ・営業電話なし</div>
         <a class="btn-hero" href="#contact-form"><span>自動化できる3業務診断を無料請求</span> <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="abm-card" id="abm-card">
+        <div class="abm-card-hd" id="abm-card-hd"></div>
+        <p class="abm-subnote" id="abm-subnote"></p>
+        <ul class="abm-pts" id="abm-pts"></ul>
       </div>
     </div>
   </section>
@@ -907,6 +953,8 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
             <input type="hidden" name="utm_campaign" id="h-utm-campaign">
             <input type="hidden" name="utm_content" id="h-utm-content">
             <input type="hidden" name="utm_term" id="h-utm-term">
+            <input type="hidden" name="abm_co" id="h-abm-co">
+            <input type="hidden" name="abm_k" id="h-abm-k">
             <input type="hidden" name="landing_url" id="h-landing-url">
             <div class="v4-err" id="form-error" role="alert"></div>
             <button type="submit" class="btn-submit" id="submit-btn"><span>無料で3業務AI化診断を請求する</span> <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -990,37 +1038,90 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
   var SERVICE_NAME = "稼ぐAI社員";
   var params = new URLSearchParams(window.location.search);
   var variant = (params.get('v') === 'b') ? 'b' : 'a';
+  var rawK = (params.get('k') || '').trim();
+  var safeK = /^[a-zA-Z0-9_-]{1,24}$/.test(rawK) ? rawK : '';
   var abmCo = (params.get('co') || '').trim().slice(0, 60);
-  var abmToken = (params.get('k') || '').trim().slice(0, 24);
+  var abmToken = safeK;
+  var utmSource = params.get('utm_source') || '';
+  var utmMedium = params.get('utm_medium') || '';
+  var utmCampaign = params.get('utm_campaign') || '';
   var utmContent = params.get('utm_content') || ('v_' + variant);
+  var utmTerm = params.get('utm_term') || '';
 
-  if (abmCo) {
+  function setHidden(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.value = val || '';
+  }
+
+  function syncUtmHidden() {
+    setHidden('h-utm-source', utmSource);
+    setHidden('h-utm-medium', utmMedium);
+    setHidden('h-utm-campaign', utmCampaign);
+    setHidden('h-utm-content', utmContent);
+    setHidden('h-utm-term', utmTerm);
+    setHidden('h-abm-co', abmCo);
+    setHidden('h-abm-k', abmToken);
+    setHidden('h-landing-url', window.location.href);
+  }
+
+  function ensureNoindex() {
+    if (document.querySelector('meta[name="robots"]')) return;
+    var m = document.createElement('meta');
+    m.name = 'robots';
+    m.content = 'noindex,nofollow';
+    document.head.appendChild(m);
+  }
+
+  function applyAbm(cfg) {
+    if (!cfg || typeof cfg !== 'object') return;
+    var co = typeof cfg.co === 'string' ? cfg.co.trim().slice(0, 60) : '';
+    if (co) abmCo = co;
+    if (!utmSource && typeof cfg.src === 'string') utmSource = cfg.src.trim().slice(0, 40);
+    if (!utmMedium && typeof cfg.med === 'string') utmMedium = cfg.med.trim().slice(0, 40);
+    if (!params.get('utm_content') && typeof cfg.cnt === 'string' && cfg.cnt.trim()) utmContent = cfg.cnt.trim().slice(0, 40);
+    if (!utmTerm && typeof cfg.trm === 'string') utmTerm = cfg.trm.trim().slice(0, 40);
+    syncUtmHidden();
+
+    if (abmCo || abmToken) ensureNoindex();
+    if (!abmCo) return;
+
     var badge = document.getElementById('abm-co-badge');
     if (badge) {
       badge.textContent = abmCo + '様 専用ページ';
       badge.classList.add('show');
     }
+    var card = document.getElementById('abm-card');
+    var cardHd = document.getElementById('abm-card-hd');
     var subnote = document.getElementById('abm-subnote');
+    var ptsEl = document.getElementById('abm-pts');
+    if (card) card.classList.add('show');
+    if (cardHd) cardHd.textContent = abmCo + '様向け ご提案メモ（HP拝見のうえ作成）';
     if (subnote) {
-      subnote.textContent = abmCo + '様の事業内容に合わせてAIが1社ずつページを出し分ける実物デモです。';
+      var subText = (typeof cfg.sub === 'string' && cfg.sub.trim())
+        ? cfg.sub.trim().slice(0, 140)
+        : (abmCo + '様の事業内容に合わせてAIが1社ずつページを出し分ける実物デモです。');
+      subnote.textContent = subText;
       subnote.classList.add('show');
+    }
+    if (ptsEl && Array.isArray(cfg.pts) && cfg.pts.length > 0) {
+      while (ptsEl.firstChild) ptsEl.removeChild(ptsEl.firstChild);
+      cfg.pts.slice(0, 3).forEach(function (pt) {
+        if (typeof pt !== 'string' || !pt.trim()) return;
+        var li = document.createElement('li');
+        li.textContent = pt.trim().slice(0, 100);
+        ptsEl.appendChild(li);
+      });
     }
     var coInput = document.getElementById('f-company');
     if (coInput && !coInput.value) coInput.value = abmCo;
+    var urlInput = document.getElementById('f-url');
+    if (urlInput && !urlInput.value && typeof cfg.url === 'string' && cfg.url.trim()) {
+      urlInput.value = cfg.url.trim().slice(0, 200);
+    }
   }
 
-  var utmMap = {
-    'h-utm-source': params.get('utm_source') || '',
-    'h-utm-medium': params.get('utm_medium') || '',
-    'h-utm-campaign': params.get('utm_campaign') || '',
-    'h-utm-content': utmContent,
-    'h-utm-term': params.get('utm_term') || '',
-    'h-landing-url': window.location.href
-  };
-  Object.keys(utmMap).forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.value = utmMap[id];
-  });
+  syncUtmHidden();
+  applyAbm({ co: abmCo });
 
   var sticky = document.getElementById('sticky-sp');
   if (sticky && 'IntersectionObserver' in window) {
@@ -1130,11 +1231,11 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
       var body = JSON.stringify({
         event: evName,
         service: SERVICE_NAME,
-        utm_source: params.get('utm_source') || '',
-        utm_medium: params.get('utm_medium') || '',
-        utm_campaign: params.get('utm_campaign') || '',
+        utm_source: utmSource,
+        utm_medium: utmMedium,
+        utm_campaign: utmCampaign,
         utm_content: utmContent,
-        utm_term: params.get('utm_term') || '',
+        utm_term: utmTerm,
         abm_co: abmCo,
         abm_k: abmToken,
         cta_text: (ctaText || '').trim().slice(0, 60),
@@ -1157,7 +1258,34 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
         });
       } catch (e) {}
     };
-    sendTelemetry('pv', '');
+    var firePvOnce = function () {
+      if (window.__agPvFired) return;
+      window.__agPvFired = true;
+      sendTelemetry('pv', '');
+    };
+    if (safeK) {
+      var abmDone = false;
+      var finishAbm = function () {
+        if (abmDone) return;
+        abmDone = true;
+        firePvOnce();
+      };
+      var timerId = setTimeout(finishAbm, 1500);
+      var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+      if (ctrl) setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 1500);
+      fetch('./p/' + encodeURIComponent(safeK) + '.json', ctrl ? { signal: ctrl.signal } : undefined)
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (jsonData) {
+          if (jsonData) applyAbm(jsonData);
+        })
+        .catch(function () {})
+        .finally(function () {
+          clearTimeout(timerId);
+          finishAbm();
+        });
+    } else {
+      firePvOnce();
+    }
     document.addEventListener('click', function (ev) {
       var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="addness.com/book"]') : null;
       if (a) sendTelemetry('book_click', a.textContent || 'book');
