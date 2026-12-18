@@ -1214,6 +1214,14 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
       })
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.text();
+        })
+        .then(function (txt) {
+          var parsed = null;
+          try { parsed = JSON.parse(txt); } catch (e) {}
+          if (!parsed || parsed.ok !== true || parsed.logged !== 'leads') {
+            throw new Error((parsed && parsed.error) || 'invalid_api_response');
+          }
           finishSuccess();
         })
         .catch(function () {
@@ -1228,8 +1236,10 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
   if (FORM_ENDPOINT && !window.__agPvSent) {
     window.__agPvSent = true;
     var sendTelemetry = function (evName, ctaText) {
+      var evId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
       var body = JSON.stringify({
         event: evName,
+        event_id: evId,
         service: SERVICE_NAME,
         utm_source: utmSource,
         utm_medium: utmMedium,
@@ -1243,8 +1253,7 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
         referrer: document.referrer || ''
       });
       try {
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon(FORM_ENDPOINT, new Blob([body], { type: 'text/plain;charset=utf-8' }));
+        if (navigator.sendBeacon && navigator.sendBeacon(FORM_ENDPOINT, new Blob([body], { type: 'text/plain;charset=utf-8' }))) {
           return;
         }
       } catch (e) {}
@@ -1287,6 +1296,11 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
       firePvOnce();
     }
     document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="addness.com/book"]') : null;
+      if (a) sendTelemetry('book_click', a.textContent || 'book');
+    });
+    document.addEventListener('auxclick', function (ev) {
+      if (ev.button !== 1) return;
       var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="addness.com/book"]') : null;
       if (a) sendTelemetry('book_click', a.textContent || 'book');
     });

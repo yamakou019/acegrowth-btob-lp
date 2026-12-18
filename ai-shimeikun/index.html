@@ -2717,6 +2717,14 @@
       })
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.text();
+        })
+        .then(function (txt) {
+          var parsed = null;
+          try { parsed = JSON.parse(txt); } catch (e) {}
+          if (!parsed || parsed.ok !== true || parsed.logged !== 'leads') {
+            throw new Error((parsed && parsed.error) || 'invalid_api_response');
+          }
           finishSuccess();
         })
         .catch(function () {
@@ -2767,8 +2775,10 @@
     window.__agPvSent = true;
     var telemetrySvc = (typeof SERVICE_NAME !== 'undefined') ? SERVICE_NAME : 'AI指名くん';
     var sendTelemetry = function (evName, ctaText) {
+      var evId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
       var body = JSON.stringify({
         event: evName,
+        event_id: evId,
         service: telemetrySvc,
         utm_source: params.get('utm_source') || '',
         utm_medium: params.get('utm_medium') || '',
@@ -2782,8 +2792,7 @@
         referrer: document.referrer || ''
       });
       try {
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon(FORM_ENDPOINT, new Blob([body], { type: 'text/plain;charset=utf-8' }));
+        if (navigator.sendBeacon && navigator.sendBeacon(FORM_ENDPOINT, new Blob([body], { type: 'text/plain;charset=utf-8' }))) {
           return;
         }
       } catch (e) {}
@@ -2793,6 +2802,11 @@
     };
     sendTelemetry('pv', '');
     document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="addness.com/book"]') : null;
+      if (a) sendTelemetry('book_click', a.textContent || 'book');
+    });
+    document.addEventListener('auxclick', function (ev) {
+      if (ev.button !== 1) return;
       var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="addness.com/book"]') : null;
       if (a) sendTelemetry('book_click', a.textContent || 'book');
     });
