@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="AI指名くん｜AIの“おすすめ”を御社の名前で埋めてもいいですか？">
-  <meta property="og:description" content="入力30秒・完全無料・営業電話なし。4大AIでの競合比較と御社の掲載・引用状況を実機画面ベースで診断シート化します。">
+  <meta property="og:description" content="入力30秒・完全無料・しつこい営業は一切なし。4大AIでの競合比較と御社の掲載・引用状況を実機画面ベースで診断シート化します。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -53,7 +53,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "診断シートを請求したらしつこい営業電話が来ますか？",
+            "name": "診断シートを請求したらしつこい営業が来ますか？",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "一切いたしません。メールで診断シートをお送りし、ご希望の方のみ15分解説をご案内します。"
@@ -376,6 +376,42 @@
       gap: 10px;
       max-width: 100%;
     }
+    .hero-urgency-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF1EE;
+      color: #C23514;
+      border: 1.5px solid #F6B9AA;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .btn-hero-book {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease, color .15s ease, transform .15s ease;
+    }
+    .btn-hero-book:hover { background: var(--ink); color: #FFFFFF; transform: translateY(-1px); }
+    .hero-tel-note {
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
+    }
+    .hero-tel-note a { color: #1E293B; text-decoration: none; font-weight: 700; }
 
     .micro-slashes {
       font-size: 13.5px;
@@ -1935,8 +1971,11 @@
           御社がどう紹介されているか実機画面をお見せします。
         </p>
         <div class="hero-cta-wrap">
-          <div class="micro-slashes">\ 入力30秒・完全無料・営業電話なし /</div>
+          <div class="hero-urgency-badge">● 2027年1月着手：残り5社限定枠</div>
+          <div class="micro-slashes">\ 入力30秒・完全無料・しつこい営業は一切なし /</div>
           <a class="btn-primary js-to-form" href="#diag-form">御社のAI回答画面を無料で見る →</a>
+          <a class="btn-hero-book" href="https://www.addness.com/book/kil7EF57zrw8izcZpCpCQVbylzCWSLFYBmY8D74hEDk" target="_blank" rel="noopener">今すぐ15分オンライン相談を予約 →</a>
+          <div class="hero-tel-note">お急ぎの方：<a href="tel:05018072578">TEL 050-1807-2578</a>（平日9〜18時）</div>
         </div>
       </div>
 
@@ -2114,7 +2153,7 @@
         <div class="form-card" id="diag-card">
           <div class="form-view" id="form-view">
             <div style="text-align:center;">
-              <span class="form-badge-top">入力30秒・完全無料・営業電話なし</span>
+              <span class="form-badge-top">入力30秒・完全無料・しつこい営業は一切なし</span>
             </div>
 
             <form id="lead-form" novalidate>
@@ -2153,7 +2192,7 @@
             <div class="ty-pill">✓ 診断シートの受付が完了しました</div>
             <h3 class="ty-h"><span id="ty-company">御社</span>の「4大AI実機診断シート」を準備いたします</h3>
             <p class="ty-desc">
-              ご入力いただいた <strong id="ty-email"></strong> 宛に、24時間以内に全3ページの診断シートをお送りします（しつこい営業電話は一切いたしません）。
+              ご入力いただいた <strong id="ty-email"></strong> 宛に、24時間以内に全3ページの診断シートをお送りします（しつこい営業は一切いたしません）。
             </p>
             <div class="ty-book-box">
               <p>待たずに今すぐ「実機画面＆改善ポイント」を確認しませんか？</p>
@@ -2406,7 +2445,7 @@
 
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>Q. 診断シートを請求したらしつこい営業電話が来ますか？</summary>
+          <summary>Q. 診断シートを請求したらしつこい営業が来ますか？</summary>
           <p>A. 一切いたしません。メールで診断シートをお送りし、ご希望の方のみ15分解説をご案内します。</p>
         </details>
         <details class="faq-item">

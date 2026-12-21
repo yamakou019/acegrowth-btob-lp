@@ -296,6 +296,52 @@ h1, h2, h3, p { margin: 0; }
 }
 .btn-hero:hover { transform: translateY(-2px); filter: brightness(1.06); }
 .arr { width: 18px; height: 18px; flex: none; }
+.hero-urgency-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFF1EE;
+  color: #C23514;
+  border: 1.5px solid #F6B9AA;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.hero-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+.btn-hero-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 2px solid #0F172A;
+  font-size: clamp(13.5px, 1.15vw, 15.5px);
+  font-weight: 800;
+  text-decoration: none;
+  max-width: min(420px, 100%);
+  transition: transform .15s ease, background .15s ease, color .15s ease;
+}
+.btn-hero-book:hover { background: #0F172A; color: #FFFFFF; transform: translateY(-1px); }
+.hero-tel-note {
+  font-size: 12px;
+  color: var(--hero-sub);
+  opacity: 0.88;
+  font-weight: 600;
+}
+.hero-tel-note a { color: inherit; text-decoration: none; font-weight: 800; }
+
 
 /* Body Sections (consistent high-clarity B2B editorial layout) */
 .sec { padding: 60px 0; }
@@ -799,8 +845,10 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
         <img src="../assets/fv_p5a_poster.jpg" alt="使われないAI活用マニュアルと毎日自動生成される営業実務AIの比較">
       </div>
       <div class="hero-cta-wrap only-a">
-        <div class="cta-micro">入力30秒・3項目のみ・営業電話なし</div>
-        <a class="btn-hero" href="#contact-form"><span>御社でAI化できる3業務診断を無料請求</span> <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="hero-urgency-badge">● 2027年1月着手：残り5社限定枠</div>
+        <div class="cta-micro">入力30秒・3項目のみ・しつこい営業は一切なし</div>
+        <div class="hero-btn-row"><a class="btn-hero" href="#contact-form"><span>御社でAI化できる3業務診断を無料請求</span> <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn-hero-book" href="https://www.addness.com/book/kil7EF57zrw8izcZpCpCQVbylzCWSLFYBmY8D74hEDk" target="_blank" rel="noopener">今すぐ15分オンライン相談を予約 →</a></div>
+        <div class="hero-tel-note">お急ぎの方：<a href="tel:05018072578">TEL 050-1807-2578</a>（平日9〜18時）</div>
       </div>
       
       
@@ -813,8 +861,10 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
         <img src="../assets/fv_p5b_ba.jpg" alt="深夜まで手作業に追われる営業部と朝9時に完了済みのBefore/After比較">
       </div>
       <div class="hero-cta-wrap only-b">
-        <div class="cta-micro">入力30秒・3項目のみ・営業電話なし</div>
-        <a class="btn-hero" href="#contact-form"><span>自動化できる3業務診断を無料請求</span> <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="hero-urgency-badge">● 2027年1月着手：残り5社限定枠</div>
+        <div class="cta-micro">入力30秒・3項目のみ・しつこい営業は一切なし</div>
+        <div class="hero-btn-row"><a class="btn-hero" href="#contact-form"><span>自動化できる3業務診断を無料請求</span> <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn-hero-book" href="https://www.addness.com/book/kil7EF57zrw8izcZpCpCQVbylzCWSLFYBmY8D74hEDk" target="_blank" rel="noopener">今すぐ15分オンライン相談を予約 →</a></div>
+        <div class="hero-tel-note">お急ぎの方：<a href="tel:05018072578">TEL 050-1807-2578</a>（平日9〜18時）</div>
       </div>
       <div class="abm-card" id="abm-card">
         <div class="abm-card-hd" id="abm-card-hd"></div>
@@ -931,9 +981,9 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
       <div class="v4-form-card">
         <div class="v4-form-view" id="form-view">
           <div class="v4-form-head">
-            <span class="v4-free-pill">入力30秒・完全無料・営業電話なし</span>
+            <span class="v4-free-pill">入力30秒・完全無料・しつこい営業は一切なし</span>
             <h2>【無料】御社でAI化できる3業務診断を請求</h2>
-            <p>入力30秒・3項目のみ。御社の事業内容を拝見し「まず自動化できる営業・マーケ実務3選」をお届けします（営業電話なし）。</p>
+            <p>入力30秒・3項目のみ。御社の事業内容を拝見し「まず自動化できる営業・マーケ実務3選」をお届けします（しつこい営業は一切なし）。</p>
           </div>
           <form id="lead-form" class="v4-form-grid" novalidate>
             <div class="v4-field">
@@ -995,7 +1045,7 @@ dialog.lp-modal::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter:
 </footer>
 
 <div class="sticky-sp" id="sticky-sp">
-  <span class="sticky-sp-txt">30秒・営業電話なし</span>
+  <span class="sticky-sp-txt">30秒・しつこい営業なし</span>
   <a class="btn-hd" href="#contact-form">無料で3業務AI化診断を請求</a>
 </div>
 
