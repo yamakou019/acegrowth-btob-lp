@@ -2390,10 +2390,14 @@
             <div class="micro-slashes">\ 入力30秒・完全無料・しつこい営業は一切なし /</div>
           </div>
           <div class="hero-vsl-btn-row">
-            <a class="btn-primary" data-cta-id="video_page_book_main" href="https://www.addness.com/book/kil7EF57zrw8izcZpCpCQVbylzCWSLFYBmY8D74hEDk" target="_blank" rel="noopener">今すぐ15分オンライン相談を予約 →</a>
-            <a class="btn-hero-book js-to-form" href="#diag-form">無料で御社のAI診断シートを受け取る →</a>
+            <a class="btn-primary js-to-form" data-cta-id="video_page_diag_main" href="#diag-form">無料で御社のAI診断シートを受け取る →</a>
+            <a class="btn-hero-book" data-cta-id="video_page_book_main" href="https://www.addness.com/book/kil7EF57zrw8izcZpCpCQVbylzCWSLFYBmY8D74hEDk" target="_blank" rel="noopener">今すぐ15分オンライン相談を予約 →</a>
           </div>
-          <div class="hero-tel-note">お急ぎの方：<a href="tel:05018072578">TEL 050-1807-2578</a>（平日9〜18時）</div>
+          <div class="hero-tel-note" style="text-align:center;">動画を見る時間がない方もOK：会社名・URL・メールの3項目（30秒）で無料PDFをお届け<br>お急ぎの方：<a href="tel:05018072578" style="white-space:nowrap;">TEL 050-1807-2578</a>（平日9〜18時）</div>
+          <div id="video-ended-cta" style="display:none;width:100%;margin-top:6px;padding:12px 16px;border-radius:10px;background:#fff3ee;border:1px solid #fed7aa;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#0f172a;">
+            <span style="flex:1 1 260px;">御社専用の4大AI診断シートを無料でお作りします。</span>
+            <a class="btn-pill js-to-form" data-cta-id="video_page_ended_diag" href="#diag-form" style="padding:9px 16px;font-size:12.5px;white-space:nowrap;flex-shrink:0;">30秒で無料診断を請求 →</a>
+          </div>
         </div>
 
         <div class="hero-mini-ai" aria-label="4大AI実機診断サンプル">
@@ -2997,6 +3001,7 @@
   // Interactive large center play button overlay
   var masterVideo = document.getElementById('master-video');
   var playOverlay = document.getElementById('video-play-overlay');
+  var endedCta = document.getElementById('video-ended-cta');
   if (masterVideo && playOverlay) {
     playOverlay.addEventListener('click', function () {
       masterVideo.controls = true;
@@ -3009,6 +3014,7 @@
     });
     masterVideo.addEventListener('ended', function () {
       playOverlay.classList.remove('hidden');
+      if (endedCta) endedCta.style.display = 'flex';
     });
   }
   var rawQuery = (params.get('q') || '').trim().slice(0, 140);
@@ -3281,11 +3287,16 @@
     var closeBtn = dlg.querySelector('[data-close-modal]');
     if (closeBtn) closeBtn.addEventListener('click', function () { dlg.close(); });
   });
+  // GAS v4.5 本番デプロイ実測確認済（2026-12-25: version=v4.5）
+  var ENABLE_VIDEO_TELEMETRY = true;
+
   if (FORM_ENDPOINT && !window.__agPvSent) {
     window.__agPvSent = true;
     var telemetrySvc = (typeof SERVICE_NAME !== 'undefined') ? SERVICE_NAME : 'AI指名くん';
     var sendTelemetry = function (evName, ctaText) {
-      if (evName !== 'pv' && evName !== 'book_click') return;
+      var isBaseEvent = (evName === 'pv' || evName === 'book_click');
+      var isVideoEvent = (evName === 'video_play' || evName === 'video_50' || evName === 'video_complete' || evName === 'form_focus');
+      if (!isBaseEvent && !(ENABLE_VIDEO_TELEMETRY && isVideoEvent)) return;
       var evId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
       var payloadObj = {
         event: evName,
@@ -3317,6 +3328,27 @@
       } catch (e) {}
     };
     sendTelemetry('pv', '');
+    if (masterVideo) {
+      var vPlayed = false, v50 = false, vDone = false;
+      masterVideo.addEventListener('play', function () {
+        if (!vPlayed) { vPlayed = true; sendTelemetry('video_play', 'master_video'); }
+      });
+      masterVideo.addEventListener('timeupdate', function () {
+        if (!v50 && masterVideo.duration && (masterVideo.currentTime / masterVideo.duration) >= 0.5) {
+          v50 = true;
+          sendTelemetry('video_50', Math.round((masterVideo.currentTime / masterVideo.duration) * 100) + '%');
+        }
+      });
+      masterVideo.addEventListener('ended', function () {
+        if (!vDone) { vDone = true; sendTelemetry('video_complete', 'master_video'); }
+      });
+    }
+    if (leadForm) {
+      var formFocused = false;
+      leadForm.addEventListener('focusin', function () {
+        if (!formFocused) { formFocused = true; sendTelemetry('form_focus', 'diag_form'); }
+      });
+    }
     document.addEventListener('click', function (ev) {
       var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="addness.com/book"]') : null;
       if (a) sendTelemetry('book_click', a.getAttribute('data-cta-id') || a.textContent || 'book');
